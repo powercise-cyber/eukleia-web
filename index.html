@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eukleia Capital Research — Systematic allocation intelligence for institutional advisors.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Eukleia Capital Research">
+  <meta property="og:description" content="Systematic allocation intelligence for institutional advisors.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.eukleiacapitalresearch.com">
+
+  <title>Eukleia Capital Research</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:           #07090f;
+      --bg-subtle:    #0d1120;
+      --text-primary: #e6e2d9;
+      --text-secondary: #8a93a8;
+      --text-muted:   #4e5a70;
+      --accent:       #b8955a;
+      --border:       rgba(255, 255, 255, 0.06);
+      --font:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Layout ── */
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 clamp(24px, 6vw, 80px);
+    }
+
+    .main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(60px, 10vh, 120px) 0 clamp(40px, 6vh, 80px);
+      max-width: 860px;
+    }
+
+    /* ── Brand mark + wordmark row ── */
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: clamp(56px, 9vh, 96px);
+    }
+
+    .brand-row img {
+      width: clamp(80px, 10vw, 120px);
+      height: clamp(80px, 10vw, 120px);
+      border-radius: 50%;
+      opacity: 0.92;
+      flex-shrink: 0;
+    }
+
+    /* ── Wordmark ── */
+    .wordmark {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .wordmark-name {
+      font-size: clamp(13px, 1.4vw, 15px);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .wordmark-divider {
+      width: 1px;
+      height: 12px;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .wordmark-sub {
+      font-size: clamp(11px, 1.1vw, 12px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* ── Body content ── */
+    .headline {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: clamp(20px, 3vh, 32px);
+    }
+
+    .headline em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .body-text {
+      font-size: clamp(16px, 1.5vw, 19px);
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 680px;
+      margin-bottom: clamp(36px, 5vh, 56px);
+    }
+
+    /* ── Divider ── */
+    .rule {
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.5;
+      margin-bottom: clamp(28px, 4vh, 44px);
+    }
+
+    /* ── Contact block ── */
+    .contact-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-line {
+      font-size: clamp(15px, 1.4vw, 17px);
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .contact-line a {
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .contact-line a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .footer-right {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* ── Subtle background detail ── */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 40vw;
+      height: 100vh;
+      background: radial-gradient(
+        ellipse at 80% 40%,
+        rgba(184, 149, 90, 0.03) 0%,
+        transparent 65%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page { position: relative; z-index: 1; }
+
+    /* ── Origin block ── */
+    .origin-block {
+      margin-top: clamp(44px, 7vh, 72px);
+      padding-top: clamp(28px, 4vh, 40px);
+      border-top: 1px solid var(--border);
+      max-width: 680px;
+    }
+
+    .origin-pronunciation {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      opacity: 0.75;
+    }
+
+    .origin-pronunciation span {
+      font-weight: 300;
+      letter-spacing: 0.10em;
+      color: var(--text-muted);
+      text-transform: none;
+    }
+
+    .origin-text {
+      font-size: clamp(14px, 1.3vw, 16px);
+      font-weight: 300;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      font-style: italic;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 560px) {
+      .wordmark {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .wordmark-divider {
+        display: none;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <main class="main">
+
+    <div class="brand-row">
+      <img src="eukleia-profile-v5.png" alt="Eukleia Capital Research">
+      <div class="wordmark">
+        <span class="wordmark-name">Eukleia</span>
+        <div class="wordmark-divider"></div>
+        <span class="wordmark-sub">Capital Research</span>
+      </div>
+    </div>
+
+    <h1 class="headline">
+      Systematic allocation<br>
+      intelligence for<br>
+      <em>institutional advisors.</em>
+    </h1>
+
+    <p class="body-text">
+      Quantitative signal research and allocation frameworks
+      for RIAs, family offices, and wealth managers navigating
+      a lower-return environment.
+    </p>
+
+    <div class="rule"></div>
+
+    <p class="contact-label">Research Access</p>
+    <p class="contact-line">
+      Available by invitation to qualified advisors.<br>
+      <a href="mailto:research@eukleiacapitalresearch.com">research@eukleiacapitalresearch.com</a>
+    </p>
+
+    <div class="origin-block">
+      <p class="origin-pronunciation">Eukleia &nbsp;·&nbsp; ΕΥΚΛΕΙΑ &nbsp;·&nbsp; <span>pronounced yoo-KLEE-ah</span></p>
+      <p class="origin-text">
+        Eukleia is the Greek goddess of earned reputation — won through honorable conduct,
+        discipline, and merit, not granted by birth or fortune. In a world of noisy signals
+        and narrative-driven markets, we believe the most valuable thing an investment process
+        can offer is the same thing she embodies: a reputation built slowly, through rigor,
+        and deserved.
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer-left">
+      &copy; 2026 The Kapetanakis Group LLC &nbsp;&middot;&nbsp; All rights reserved
+    </span>
+    <span class="footer-right">
+      eukleiacapitalresearch.com
+    </span>
+  </footer>
+</div>
+
+</body>
+</html>
